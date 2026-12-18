@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="پیشرو؛ خانه دیجیتال تئاتر، هنرمندان، گروه‌ها، آثار و رویدادهای نمایشی.">
+  <title>پیشرو | PISHRO THEATRE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"><span class="loader-mark">P</span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" onclick="showPage('home');return false" aria-label="صفحه اصلی پیشرو">
+      <span class="brand-symbol">P</span>
+      <span class="brand-copy"><strong>پیشرو</strong><small>PISHRO THEATRE</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="باز کردن منو" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="navigation" aria-label="منوی اصلی">
+      <a href="#home" class="nav-link active" onclick="showPage('home')">خانه</a>
+      <a href="#artists" class="nav-link" onclick="showPage('artists')">هنرمندان</a>
+      <a href="#talent" class="nav-link" onclick="showPage('talent')">بانک استعداد</a>
+      <a href="#groups" class="nav-link" onclick="showPage('groups')">گروه‌ها</a>
+      <a href="#network" class="nav-link" onclick="showPage('network')">شبکه هنری</a>
+      <a href="#events" class="nav-link" onclick="showPage('events')">رویدادها</a>
+      <a href="#museum" class="nav-link" onclick="showPage('museum')">موزه تئاتر</a>
+      <a href="#academy" class="nav-link" onclick="showPage('academy')">آموزش</a>
+      <a href="#honors" class="nav-link" onclick="showPage('honors')">افتخارات</a>
+      <a href="#about" class="nav-link" onclick="showPage('about')">درباره پیشرو</a>
+    </nav>
+
+    <div class="header-account" id="accountArea">
+      <button class="btn btn-outline btn-small" onclick="showPage('auth')">ورود / عضویت</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="home">
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow"><i></i> THE DIGITAL HOME OF THEATRE</span>
+          <h1>صحنه، فقط<br><em>آغاز ماجراست.</em></h1>
+          <p>خانه‌ای برای شناسایی، معرفی و پیوند جامعه تئاتر؛ از هنرمند مستقل تا گروه‌های حرفه‌ای و جریان‌های تازه نمایشی.</p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" onclick="showPage('artists')">کشف هنرمندان <span>←</span></button>
+            <button class="btn btn-outline" onclick="showPage('groups')">مشاهده گروه‌ها</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>
+          <div class="hero-monogram">P<span>.</span></div>
+          <div class="hero-caption">ART · IDENTITY · THEATRE</div>
+        </div>
+        <div class="hero-bottom"><span>01 / 10</span><span>SCROLL TO EXPLORE</span><span>پلتفرم مستقل جامعه تئاتر</span></div>
+      </section>
+
+      <section class="intro-strip section-wrap">
+        <span class="section-kicker">OUR PURPOSE</span>
+        <p>پیشرو یک ویترین ساده نیست؛ <strong>زیرساختی برای دیده‌شدن، ارتباط‌گرفتن و ماندگارشدن هنر تئاتر است.</strong></p>
+      </section>
+
+      <section class="section-wrap">
+        <div class="section-heading">
+          <div><span class="section-kicker">DISCOVER</span><h2>جهان تئاتر را کشف کن</h2></div>
+          <span class="heading-note">از چهره‌ها تا جریان‌ها</span>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-large" onclick="showPage('artists')">
+            <span class="feature-number">01</span><div><span class="section-kicker">ARTISTIC IDENTITY</span><h3>هویت هنری</h3><p>پروفایل حرفه‌ای و رزومه دیجیتال هنرمندان.</p></div><span class="feature-arrow">↙</span>
+          </article>
+          <article class="feature-card" onclick="showPage('talent')">
+            <span class="feature-number">02</span><div><span class="section-kicker">TALENT DATABASE</span><h3>بانک استعداد</h3><p>جست‌وجو و شناسایی نیروهای خلاق.</p></div><span class="feature-arrow">↙</span>
+          </article>
+          <article class="feature-card" onclick="showPage('groups')">
+            <span class="feature-number">03</span><div><span class="section-kicker">THEATRE GROUPS</span><h3>گروه‌های نمایشی</h3><p>معرفی گروه‌ها و فرصت عضویت.</p></div><span class="feature-arrow">↙</span>
+          </article>
+          <article class="feature-card" onclick="showPage('events')">
+            <span class="feature-number">04</span><div><span class="section-kicker">EVENTS</span><h3>رویدادها</h3><p>جشنواره‌ها، اجراها و کارگاه‌ها.</p></div><span class="feature-arrow">↙</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="dark-band">
+        <div class="section-wrap band-inner">
+          <div><span class="section-kicker">PISHRO COMMUNITY</span><h2>هنر با ارتباط<br>زنده می‌ماند.</h2></div>
+          <p>پروفایل بساز، گروه پیدا کن، همکاری شکل بده و بخشی از یک آرشیو زنده از جامعه تئاتر باش.</p>
+          <button class="btn btn-gold" onclick="openProtectedPage('profile')">ساخت هویت هنری <span>←</span></button>
+        </div>
+      </section>
+
+      <section class="section-wrap">
+        <div class="section-heading">
+          <div><span class="section-kicker">LATEST MEMBERS</span><h2>چهره‌های جامعه پیشرو</h2></div>
+          <button class="text-link" onclick="showPage('artists')">همه هنرمندان ←</button>
+        </div>
+        <div class="artist-grid" id="homeArtists"></div>
+      </section>
+
+      <section class="section-wrap">
+        <div class="section-heading">
+          <div><span class="section-kicker">THEATRE GROUPS</span><h2>گروه‌های فعال</h2></div>
+          <button class="text-link" onclick="showPage('groups')">همه گروه‌ها ←</button>
+        </div>
+        <div class="group-grid" id="homeGroups"></div>
+      </section>
+    </section>
+
+    <!-- ARTISTS -->
+    <section class="page" id="artists">
+      <div class="page-hero"><span class="section-kicker">ARTISTIC IDENTITIES</span><h1>هنرمندان</h1><p>آدم‌هایی که تئاتر را می‌سازند، روایت می‌کنند و به حرکت درمی‌آورند.</p></div>
+      <div class="section-wrap">
+        <div class="toolbar"><input id="artistSearch" type="search" placeholder="جست‌وجوی نام، تخصص یا شهر..." oninput="renderArtists()"><select id="artistRoleFilter" onchange="renderArtists()"><option value="">همه فعالیت‌ها</option><option>بازیگر</option><option>کارگردان</option><option>نویسنده</option><option>طراح صحنه</option><option>طراح لباس</option><option>نورپرداز</option><option>عکاس</option><option>دیگر</option></select></div>
+        <div class="artist-grid" id="artistsList"></div>
+      </div>
+    </section>
+
+    <!-- TALENT -->
+    <section class="page" id="talent">
+      <div class="page-hero"><span class="section-kicker">TALENT DATABASE</span><h1>بانک استعداد</h1><p>جست‌وجوی تخصص‌ها و کشف ظرفیت‌های انسانی دنیای تئاتر.</p></div>
+      <div class="section-wrap">
+        <div class="notice-line">اطلاعات این بخش از پروفایل‌های هنری اعضای ثبت‌نام‌شده نمایش داده می‌شود.</div>
+        <div class="toolbar"><input id="talentSearch" type="search" placeholder="مثلاً بازیگر، طراح نور، نویسنده..." oninput="renderTalent()"><select id="talentCity" onchange="renderTalent()"><option value="">همه شهرها</option></select></div>
+        <div class="talent-grid" id="talentList"></div>
+      </div>
+    </section>
+
+    <!-- GROUPS -->
+    <section class="page" id="groups">
+      <div class="page-hero"><span class="section-kicker">THEATRE COMPANIES</span><h1>گروه‌های نمایشی</h1><p>گروه خود را معرفی کن یا به یک جمع خلاق بپیوند.</p></div>
+      <div class="section-wrap">
+        <div class="toolbar"><input id="groupSearch" type="search" placeholder="جست‌وجوی نام گروه یا شهر..." oninput="renderGroups()"><button class="btn btn-gold" onclick="openProtectedPage('newGroup')">+ ثبت گروه جدید</button></div>
+        <div class="group-grid" id="groupsList"></div>
+      </div>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="page" id="network">
+      <div class="page-hero"><span class="section-kicker">ARTISTIC NETWORK</span><h1>شبکه هنری</h1><p>فضایی برای انتشار خبر، تجربه، درخواست همکاری و ارتباط میان اعضا.</p></div>
+      <div class="section-wrap network-layout">
+        <div class="network-main">
+          <form class="panel post-composer" onsubmit="createPost(event)">
+            <h3>چیزی برای به‌اشتراک‌گذاشتن داری؟</h3>
+            <textarea id="postContent" rows="3" maxlength="1200" placeholder="یک خبر، تجربه یا درخواست همکاری بنویس..."></textarea>
+            <div class="composer-footer"><span>انتشار با هویت هنری شما</span><button class="btn btn-gold btn-small" type="submit">انتشار مطلب</button></div>
+          </form>
+          <div id="feedList" class="feed-list"></div>
+        </div>
+        <aside class="network-aside panel"><span class="section-kicker">COMMUNITY</span><h3>جامعه‌ای برای همکاری</h3><p>پروفایل هنری‌ات را کامل کن تا دیگر اعضا تخصص‌ها و زمینه‌های فعالیتت را بهتر بشناسند.</p><button class="btn btn-outline btn-block" onclick="openProtectedPage('profile')">تکمیل پروفایل</button></aside>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="page" id="events">
+      <div class="page-hero"><span class="section-kicker">THEATRE CALENDAR</span><h1>رویدادها</h1><p>اجراها، جشنواره‌ها، نشست‌ها و گردهمایی‌های هنری.</p></div>
+      <div class="section-wrap">
+        <div class="toolbar"><select id="eventTypeFilter" onchange="renderEvents()"><option value="">همه رویدادها</option><option>اجرا</option><option>جشنواره</option><option>کارگاه</option><option>نشست</option><option>فراخوان</option></select><button class="btn btn-gold" onclick="openProtectedPage('eventForm')">+ ثبت رویداد</button></div>
+        <div class="event-grid" id="eventsList"></div>
+      </div>
+    </section>
+
+    <!-- MUSEUM -->
+    <section class="page" id="museum">
+      <div class="page-hero"><span class="section-kicker">DIGITAL THEATRE MUSEUM</span><h1>موزه دیجیتال</h1><p>ثبت و نگهداری خاطره‌ها، اسناد و ردپای تاریخ تئاتر.</p></div>
+      <div class="section-wrap">
+        <div class="museum-intro"><div><span class="section-kicker">MEMORY IS HERITAGE</span><h2>آنچه روی صحنه گذشت،<br>نباید فراموش شود.</h2></div><p>آرشیوی برای پوسترها، عکس‌ها، اسناد، بروشورها و روایت‌های مستند از فعالیت‌های نمایشی.</p></div>
+        <div class="toolbar"><select id="museumType" onchange="renderMuseum()"><option value="">همه اسناد</option><option>پوستر</option><option>عکس</option><option>سند</option><option>ویدئو</option><option>یادداشت</option></select><button class="btn btn-gold" onclick="openProtectedPage('museumForm')">+ افزودن سند</button></div>
+        <div class="museum-grid" id="museumList"></div>
+      </div>
+    </section>
+
+    <!-- ACADEMY -->
+    <section class="page" id="academy">
+      <div class="page-hero"><span class="section-kicker">PISHRO ACADEMY</span><h1>آموزش و کارگاه</h1><p>یادگیری، انتقال تجربه و توسعه مهارت‌های حرفه‌ای تئاتر.</p></div>
+      <div class="section-wrap">
+        <div class="toolbar"><select id="academyType" onchange="renderAcademy()"><option value="">همه دوره‌ها</option><option>بازیگری</option><option>کارگردانی</option><option>نمایشنامه‌نویسی</option><option>فنی و طراحی</option><option>عمومی</option></select><button class="btn btn-gold" onclick="openProtectedPage('courseForm')">+ معرفی دوره</button></div>
+        <div class="course-grid" id="academyList"></div>
+      </div>
+    </section>
+
+    <!-- HONORS -->
+    <section class="page" id="honors">
+      <div class="page-hero"><span class="section-kicker">HONORS & ACHIEVEMENTS</span><h1>تالار افتخارات</h1><p>ثبت دستاوردها، جوایز و لحظه‌های ماندگار هنرمندان.</p></div>
+      <div class="section-wrap">
+        <div class="toolbar"><input id="honorSearch" type="search" placeholder="جست‌وجوی هنرمند یا عنوان جایزه..." oninput="renderHonors()"><button class="btn btn-gold" onclick="openProtectedPage('honorForm')">+ ثبت افتخار</button></div>
+        <div class="honor-grid" id="honorsList"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" id="about">
+      <div class="page-hero"><span class="section-kicker">ABOUT PISHRO</span><h1>درباره پیشرو</h1><p>یک خانه دیجیتال برای جامعه‌ای که با هنر زندگی می‌کند.</p></div>
+      <div class="section-wrap about-content">
+        <div class="about-statement"><span class="section-kicker">OUR MANIFESTO</span><h2>تئاتر به صحنه محدود نیست؛<br><em>به آدم‌ها وابسته است.</em></h2></div>
+        <div class="about-copy"><p>پیشرو با هدف ایجاد بستری برای معرفی هنرمندان، گروه‌های نمایشی، آثار، رویدادها و میراث تئاتر شکل گرفته است. این پلتفرم می‌خواهد ارتباط میان اعضای جامعه تئاتر را ساده‌تر کند و امکان دیده‌شدن فعالیت‌های مستقل و حرفه‌ای را فراهم آورد.</p><p>پیشرو یک آرشیو زنده است؛ اطلاعات و محتوای آن با مشارکت اعضا شکل می‌گیرد و با نظارت مدیریتی توسعه پیدا می‌کند.</p></div>
+        <div class="about-values"><div><b>01</b><h3>هویت</h3><p>هر هنرمند، یک هویت حرفه‌ای قابل معرفی.</p></div><div><b>02</b><h3>ارتباط</h3><p>پیوند میان افراد، گروه‌ها و فرصت‌ها.</p></div><div><b>03</b><h3>ماندگاری</h3><p>ثبت و نگهداری میراث نمایشی.</p></div></div>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section class="page" id="auth">
+      <div class="auth-shell">
+        <div class="auth-aside"><span class="section-kicker">JOIN THE COMMUNITY</span><h2>هویت هنری تو،<br><em>از اینجا آغاز می‌شود.</em></h2><p>به جامعه پیشرو بپیوند و مسیر حرفه‌ای خودت را ثبت کن.</p></div>
+        <div class="auth-box panel">
+          <div class="auth-tabs"><button class="active" onclick="setAuthMode('login',this)">ورود</button><button onclick="setAuthMode('signup',this)">ساخت حساب</button></div>
+          <form id="authForm" onsubmit="handleAuth(event)">
+            <label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com">
+            <label for="authPassword">رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="حداقل ۸ کاراکتر">
+            <button class="btn btn-gold btn-block" id="authSubmit" type="submit">ورود به پیشرو</button>
+          </form>
+          <p class="form-hint">برای ساخت حساب، از ایمیل معتبر استفاده کن. تأیید ایمیل ممکن است لازم باشد.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTIST PANEL -->
+    <section class="page" id="dashboard">
+      <div class="page-hero compact-hero"><span class="section-kicker">ARTIST CONTROL ROOM</span><h1>پنل اختصاصی هنرمند</h1><p>مدیریت هویت، آثار، گروه، همکاری‌ها و اعلان‌ها.</p></div>
+      <div class="section-wrap dashboard-layout">
+        <aside class="dashboard-menu panel">
+          <button class="dash-link active" onclick="showDashboardTab('dashOverview',this)">نمای کلی</button>
+          <button class="dash-link" onclick="showDashboardTab('profile',this)">پروفایل هنری</button>
+          <button class="dash-link" onclick="showDashboardTab('myWorks',this)">آثار من</button>
+          <button class="dash-link" onclick="showDashboardTab('myGroup',this)">گروه من</button>
+          <button class="dash-link" onclick="showDashboardTab('collaborations',this)">درخواست‌های همکاری</button>
+          <button class="dash-link" onclick="showDashboardTab('notifications',this)">اعلان‌ها</button>
+          <button class="dash-link" onclick="showDashboardTab('accountSettings',this)">تنظیمات حساب</button>
+        </aside>
+
+        <div class="dashboard-content">
+          <section class="dash-panel active" id="dashOverview">
+            <div class="section-heading"><div><span class="section-kicker">YOUR ARTISTIC SPACE</span><h2>خوش آمدی</h2></div><span class="status-chip" id="profileStatus">پروفایل ناقص</span></div>
+            <div class="stats-grid"><div class="stat-card"><span>آثار ثبت‌شده</span><strong id="myWorksCount">۰</strong></div><div class="stat-card"><span>درخواست‌ها</span><strong id="myRequestsCount">۰</strong></div><div class="stat-card"><span>اعلان‌ها</span><strong id="myNotificationsCount">۰</strong></div></div>
+            <div class="panel"><h3>شروع فعالیت در پیشرو</h3><p>پروفایل هنری خود را تکمیل کن تا در جست‌وجوی هنرمندان و بانک استعداد نمایش داده شوی.</p><button class="btn btn-gold" onclick="showDashboardTab('profile')">تکمیل پروفایل</button></div>
+          </section>
+
+          <section class="dash-panel" id="profile">
+            <div class="section-heading"><div><span class="section-kicker">ARTISTIC ID</span><h2>پروفایل هنری من</h2></div></div>
+            <form class="panel form-grid" id="profileForm" onsubmit="saveProfile(event)">
+              <div class="avatar-upload"><div id="avatarPreview" class="avatar-preview">P</div><div><label for="avatar">تصویر پروفایل</label><input id="avatar" type="file" accept="image/*"><small>تصویر واضح و حرفه‌ای انتخاب کن.</small></div></div>
+              <div><label for="firstName">نام</label><input id="firstName" required maxlength="60"></div>
+              <div><label for="lastName">نام خانوادگی</label><input id="lastName" required maxlength="60"></div>
+              <div><label for="stageName">نام هنری</label><input id="stageName" maxlength="80"></div>
+              <div><label for="theatreRole">زمینه فعالیت اصلی</label><select id="theatreRole" required><option value="">انتخاب کن</option><option>بازیگر</option><option>کارگردان</option><option>نویسنده</option><option>نمایشنامه‌نویس</option><option>دستیار کارگردان</option><option>طراح صحنه</option><option>طراح لباس</option><option>طراح نور</option><option>موسیقی</option><option>عکاس</option><option>مدیر صحنه</option><option>پژوهشگر</option><option>دیگر</option></select></div>
+              <div><label for="city">شهر</label><input id="city" required maxlength="80"></div>
+              <div class="full-field"><label for="bio">معرفی و رزومه کوتاه</label><textarea id="bio" rows="5" maxlength="1800" placeholder="سوابق، مهارت‌ها و مسیر هنری خود را بنویس..."></textarea></div>
+              <div class="full-field form-actions"><button class="btn btn-gold" type="submit">ذخیره پروفایل</button></div>
+            </form>
+          </section>
+
+          <section class="dash-panel" id="myWorks"><div class="section-heading"><div><span class="section-kicker">PORTFOLIO</span><h2>آثار من</h2></div><button class="btn btn-gold btn-small" onclick="openProtectedPage('newPlay')">+ ثبت اثر</button></div><div id="myWorksList" class="work-list"></div></section>
+          <section class="dash-panel" id="myGroup"><div class="section-heading"><div><span class="section-kicker">MY COMPANY</span><h2>گروه من</h2></div><button class="btn btn-outline btn-small" onclick="openProtectedPage('newGroup')">ثبت گروه</button></div><div id="myGroupContent" class="panel"></div></section>
+          <section class="dash-panel" id="collaborations"><div class="section-heading"><div><span class="section-kicker">COLLABORATION</span><h2>درخواست‌های همکاری</h2></div></div><div id="collaborationList" class="work-list"></div></section>
+          <section class="dash-panel" id="notifications"><div class="section-heading"><div><span class="section-kicker">UPDATES</span><h2>اعلان‌ها</h2></div></div><div id="notificationList" class="work-list"></div></section>
+          <section class="dash-panel" id="accountSettings"><div class="section-heading"><div><span class="section-kicker">ACCOUNT</span><h2>تنظیمات حساب</h2></div></div><div class="panel"><p id="accountEmail"></p><p id="accountRole"></p><button class="btn btn-danger" onclick="logout()">خروج از حساب</button></div></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATE FORMS -->
+    <section class="page" id="newGroup"><div class="page-hero compact-hero"><span class="section-kicker">CREATE A COMPANY</span><h1>ثبت گروه نمایشی</h1></div><div class="section-wrap narrow"><form class="panel form-grid" id="newGroupForm" onsubmit="createGroup(event)"><div class="full-field"><label for="newGroupName">نام گروه</label><input id="newGroupName" required maxlength="100"></div><div><label for="newGroupCity">شهر</label><input id="newGroupCity" required maxlength="80"></div><div><label for="newGroupField">حوزه فعالیت</label><input id="newGroupField" placeholder="مثلاً تئاتر تجربی"></div><div class="full-field"><label for="newGroupDescription">معرفی گروه</label><textarea id="newGroupDescription" rows="5" required maxlength="1500"></textarea></div><div class="full-field"><button class="btn btn-gold" type="submit">ثبت گروه</button></div></form></div></section>
+
+    <section class="page" id="newPlay"><div class="page-hero compact-hero"><span class="section-kicker">ADD A PRODUCTION</span><h1>ثبت اثر نمایشی</h1></div><div class="section-wrap narrow"><form class="panel form-grid" id="newPlayForm" onsubmit="createPlay(event)"><div class="full-field"><label for="playTitle">عنوان نمایش</label><input id="playTitle" required maxlength="120"></div><div><label for="playWriter">نویسنده</label><input id="playWriter" maxlength="100"></div><div><label for="playDirector">کارگردان</label><input id="playDirector" maxlength="100"></div><div class="full-field"><label for="playGroup">گروه نمایشی</label><select id="playGroup" required><option value="">انتخاب گروه</option></select></div><div class="full-field"><label for="playSummary">خلاصه اثر</label><textarea id="playSummary" rows="5" required maxlength="1800"></textarea></div><div class="full-field"><label for="playPoster">پوستر نمایش</label><input id="playPoster" type="file" accept="image/*"></div><div class="full-field"><button class="btn btn-gold" type="submit">ثبت اثر</button></div></form></div></section>
+
+    <section class="page" id="groupDetail"><div class="section-wrap"><button class="text-link" onclick="showPage('groups')">← بازگشت به گروه‌ها</button><div id="groupDetailContent"></div></div></section>
+    <section class="page" id="eventForm"><div class="page-hero compact-hero"><h1>ثبت رویداد</h1></div><div class="section-wrap narrow"><form class="panel form-grid" onsubmit="submitContent(event,'events')"><div><label>عنوان رویداد</label><input name="title" required></div><div><label>نوع</label><select name="type"><option>اجرا</option><option>جشنواره</option><option>کارگاه</option><option>نشست</option><option>فراخوان</option></select></div><div><label>تاریخ</label><input name="date" type="date"></div><div><label>شهر</label><input name="city"></div><div class="full-field"><label>توضیحات</label><textarea name="description" rows="4"></textarea></div><div class="full-field"><button class="btn btn-gold">ثبت رویداد</button></div></form></div></section>
+    <section class="page" id="museumForm"><div class="page-hero compact-hero"><h1>افزودن به موزه</h1></div><div class="section-wrap narrow"><form class="panel form-grid" onsubmit="submitContent(event,'museum')"><div><label>عنوان سند</label><input name="title" required></div><div><label>نوع سند</label><select name="type"><option>پوستر</option><option>عکس</option><option>سند</option><option>ویدئو</option><option>یادداشت</option></select></div><div class="full-field"><label>توضیحات و منبع</label><textarea name="description" rows="4"></textarea></div><div class="full-field"><button class="btn btn-gold">ثبت سند</button></div></form></div></section>
+    <section class="page" id="courseForm"><div class="page-hero compact-hero"><h1>معرفی دوره آموزشی</h1></div><div class="section-wrap narrow"><form class="panel form-grid" onsubmit="submitContent(event,'academy')"><div><label>عنوان دوره</label><input name="title" required></div><div><label>حوزه</label><select name="type"><option>بازیگری</option><option>کارگردانی</option><option>نمایشنامه‌نویسی</option><option>فنی و طراحی</option><option>عمومی</option></select></div><div><label>مدرس</label><input name="teacher"></div><div><label>زمان برگزاری</label><input name="date"></div><div class="full-field"><label>توضیحات</label><textarea name="description" rows="4"></textarea></div><div class="full-field"><button class="btn btn-gold">ثبت دوره</button></div></form></div></section>
+    <section class="page" id="honorForm"><div class="page-hero compact-hero"><h1>ثبت افتخار</h1></div><div class="section-wrap narrow"><form class="panel form-grid" onsubmit="submitContent(event,'honors')"><div><label>عنوان جایزه یا افتخار</label><input name="title" required></div><div><label>نام دریافت‌کننده</label><input name="recipient" required></div><div><label>رویداد / جشنواره</label><input name="event"></div><div><label>سال</label><input name="year"></div><div class="full-field"><label>توضیحات</label><textarea name="description" rows="4"></textarea></div><div class="full-field"><button class="btn btn-gold">ثبت افتخار</button></div></form></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main section-wrap">
+      <div><a class="brand footer-brand" href="#" onclick="showPage('home');return false"><span class="brand-symbol">P</span><span class="brand-copy"><strong>پیشرو</strong><small>PISHRO THEATRE</small></span></a><p>خانه دیجیتال تئاتر؛ برای هویت، ارتباط و ماندگاری.</p></div>
+      <div><h4>دسترسی سریع</h4><a onclick="showPage('artists')">هنرمندان</a><a onclick="showPage('groups')">گروه‌ها</a><a onclick="showPage('events')">رویدادها</a></div>
+      <div><h4>جامعه پیشرو</h4><a onclick="showPage('talent')">بانک استعداد</a><a onclick="showPage('network')">شبکه هنری</a><a onclick="showPage('academy')">آموزش</a></div>
+      <div><h4>پلتفرم</h4><a onclick="showPage('museum')">موزه دیجیتال</a><a onclick="showPage('honors')">افتخارات</a><a onclick="showPage('about')">درباره ما</a></div>
+    </div>
+    <div class="footer-bottom section-wrap"><span>© PISHRO THEATRE</span><span>ساخته‌شده برای جامعه تئاتر</span><span>ART IS A LIVING MEMORY.</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)"><div class="modal panel" id="modalContent"></div></div>
+</body>
+</html>
